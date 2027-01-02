@@ -55,3 +55,20 @@ data-analytics-sales-insights/
 ## What I learnt
 
 Data cleaning with pandas, `groupby` aggregation, date handling, turning raw data into business insights, and visualising trends with matplotlib.
+
+
+## Output files and definitions
+
+Running `python sales_analysis.py` creates the `output/` folder if needed and writes:
+
+- `output/product_summary.csv` — units sold, revenue and order count grouped by product.
+- `output/region_summary.csv` — units sold, revenue and order count grouped by region.
+- `output/category_summary.csv` — units sold, revenue and order count grouped by category.
+- `output/monthly_summary.csv` — units sold, revenue and order count grouped by month.
+- `output/monthly_revenue.png` — bar chart of monthly revenue.
+
+Definitions and cleaning rules used by the script:
+
+- `revenue = quantity x unit_price` for each row, and `month` is the order date formatted as `YYYY-MM`.
+- Duplicate rows are removed, `region` and `category` names are trimmed and title-cased, and rows are dropped when a required value is missing or unparseable, when `quantity <= 0`, or when `unit_price < 0`.
+- The printed average order value is total revenue divided by the number of rows remaining after cleaning, so check that each row in `data/sales.csv` represents one order before reusing the script on another dataset.
